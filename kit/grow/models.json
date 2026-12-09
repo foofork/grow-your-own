@@ -1,0 +1,26 @@
+[
+  {
+    "name": "claude",
+    "model": "sonnet",
+    "effort": "medium",
+    "start": ["claude", "--print", "--model", "{model}", "--effort", "{effort}"],
+    "resume": ["claude", "--continue", "--print", "--model", "{model}", "--effort", "{effort}"],
+    "limitPatterns": ["usage limit", "you.ve hit your limit", "rate.?limit", "exceeded.*quota"]
+  },
+  {
+    "name": "codex",
+    "model": "gpt-5.1-codex",
+    "effort": "medium",
+    "start": ["codex", "exec", "--model", "{model}", "--config", "model_reasoning_effort=\"{effort}\"", "-"],
+    "resume": ["codex", "exec", "resume", "--last", "--model", "{model}", "--config", "model_reasoning_effort=\"{effort}\"", "-"],
+    "limitPatterns": ["usage limit", "rate.?limit", "quota exceeded", "insufficient_quota"]
+  },
+  {
+    "name": "gemini",
+    "model": "gemini-2.5-pro",
+    "effort": "medium",
+    "start": ["gemini", "--model", "{model}", "--prompt", "Follow the package brief supplied on stdin."],
+    "resume": ["gemini", "--resume", "latest", "--model", "{model}", "--prompt", "Continue using the package context supplied on stdin."],
+    "limitPatterns": ["resource_exhausted", "quota.*exceeded", "rate.?limit", "usage limit"]
+  }
+]
