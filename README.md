@@ -17,12 +17,15 @@ flowchart LR
     H -. next time it's automatic .-> C
 ```
 
-**How it's different:**
+**The big wins:**
 
-- **Built for constrained machines.** Agents start only when live memory, disk and load allow. Heavy checks take turns. Cleanup is fast and removes only what the tools created. A modest laptop stays usable while agents work.
-- **One machine to many.** It starts on a single laptop. Add a desktop, a VM or a spare server, and claims, the queue and the work list span all of them.
-- **Machines talk to each other.** Each machine gets push notices over SSH: work landed, a claim went quiet, the queue needs you. Nothing polls.
-- **No frameworks or services.** Only git refs, SSH and small scripts in your repository's own language. There is no hosted service, no orchestrator app and no vendor lock-in, and you can read and change every line.
+- **More agents, same hardware.** Run as many agents as your machines can actually handle, from one laptop to several boxes, without crashes or collisions. Agents start only when live memory, disk and load allow.
+- **Less waiting.** Work is checked once and lands in batches, so CI stops being the bottleneck and main stays green.
+- **Less babysitting.** Agents coordinate through git and hand work over. Machines push notices to each other, and to you, when something needs attention. Nothing polls.
+- **It gets better as you use it.** Repeated mistakes become checks, so the system improves with your project instead of drifting.
+- **Yours entirely.** There is no vendor, service or framework to outgrow. Every piece is a script you can read and change.
+
+**No need for** an issue tracker, a merge-queue service, an orchestrator app, notification bots or a CI dashboard.
 
 **Start:**
 
